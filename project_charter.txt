@@ -1,0 +1,25 @@
+Project charter
+Description: a game development company plans to develop a new game. The idea of the game is set, but the budget and pricing is yet to be decided. The game will be in RPG style, however, the company also inquired whether RPG or MMORPG style would suit the game better, given current market conditions.
+
+Summary of things to decide:
+ - Genre: an MMORPG or single-player/coop RPG.
+ - Platforms: mobile, desktop, cross-platform.
+ - Budget
+ - Pricing and business model
+ - Marketing strategy?
+
+Datasets:
+ - [1] https://www.kaggle.com/datasets/fronkongames/steam-games-dataset
+ - [2] https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates/data
+ - [3] https://github.com/leomaurodesenv/game-datasets # dataset listing, slightly outdated but good for finding where to look.
+ - [X] any additional datasets that may be added during development.
+
+Idea:
+ 1. Look through popular MMORPG and RPG games in dataset [1] or [2] to understand general market dynamics.
+ 2. Find prominent games that might closely resemble the idea and take notes on their success.
+    2.1. By analysis, make a decision whether MMORPG would be more profitable in long-term, or not, taking into account development and maintenance cost differences.
+ 3. Find info on those selected games to establish a baseline of budget and pricing.
+    3.1. Based on previous information and chosen game genre, find common price and business model.
+    3.2. ..., find estimated revenue from each and compare.
+    3.3. ..., decide on estimated budget to give to the game.
+ 4. Based on a sample of similar games, find out their common marketing strategy.

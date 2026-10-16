@@ -1,0 +1,18 @@
+[project]
+name = "gaming-industry-analysis"
+version = "0.1.0"
+description = "Data analytics project that aims to analyze the current state of the gaming industry and highlight its trends"
+readme = "README.md"
+authors = [
+    { name = "pi4erd", email = "piuuttri@gmail.com" }
+]
+requires-python = ">=3.14"
+license = "AGPL-3.0-only"
+dependencies = []
+
+[project.scripts]
+gaming-industry-analysis = "gaming_industry_analysis:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
