@@ -8,10 +8,12 @@ authors = [
 ]
 requires-python = ">=3.14"
 license = "AGPL-3.0-only"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
-gaming-industry-analysis = "gaming_industry_analysis:main"
+load = "load:main"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]

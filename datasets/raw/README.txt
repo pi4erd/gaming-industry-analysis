@@ -1,9 +1,6 @@
 Datasets will not be uploaded. Instead, they must be sourced from their mentioned sources.
 
-Sources:
- - [1] https://www.kaggle.com/datasets/fronkongames/steam-games-dataset
- - [2] https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates/data
- - [X] Any future dataset.
+Sources are listed in sourcelist.txt
 
 Notes:
  - Datasets [1] and [2] are used as most up-to-date and exhaustive open datasets

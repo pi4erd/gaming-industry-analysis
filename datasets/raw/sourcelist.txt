@@ -1,0 +1,2 @@
+kaggle:fronkongames/steam-games-dataset?select=games.json
+kaggle:hubertsidorowicz/steam-games-dataset-daily-updates?select=steam_games.csv
