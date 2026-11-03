@@ -1,0 +1,54 @@
+Project charter: RPG mode decision
+
+Decision and scope
+By January 17, 2027, recommend whether the planned Steam PC RPG should be
+single-player, co-op, or an MMORPG. Platform expansion, pricing, business
+model, budget, and revenue forecasts are outside this assignment.
+
+Stakeholders
+ - Decision owner: Product Director.
+ - Advisers: development/operations, marketing, and finance leads.
+ - Analyst: prepares the comparison and recommendation.
+Review findings with the decision owner every two weeks.
+
+Definitions
+ - Eligible game: released during 2016-2025 and labelled RPG in the source.
+ - Mode: use Steam categories/tags. Classify MMO first, then co-op, then
+   single-player. Exclude games without a clear mode label and report them.
+ - Popularity: use estimated owners, not active players, sales, or revenue.
+   Use the lower end of the reported range. A game is high-reach at 30,000 or
+   more owners; SteamSpy warns that estimates below 30,000 are unreliable.
+ - Reach rate: high-reach games divided by games with usable owner estimates.
+
+Decision rule and success criteria
+Compare each mode separately in both datasets. A mode is the popularity leader
+only if every mode has at least 30 usable games in each dataset and its reach
+rate is at least 20% higher than each alternative in both datasets. Check
+whether the ranking changes between 2016-2020 and 2021-2025. If sample sizes
+are insufficient, sources disagree, or no mode meets the rule, report the
+result as inconclusive. The deliverable is a reproducible comparison and
+recommendation by the deadline; the thresholds are project rules, not industry
+standards.
+
+Analysis plan
+1. Download both files and record retrieval date, dataset version, and hashes.
+2. Profile rows, columns, types, missing values, duplicates, and release dates.
+3. Standardize RPG/mode labels and owner ranges; report excluded and missing
+   records.
+4. Compare counts, reach rates, and median owner estimates by mode, source,
+   and release period; apply the decision rule and explain limitations.
+
+Risk register
+ - Owner estimates are uncertain and are not sales: use the 30,000 cutoff and
+   do not infer revenue.
+ - Tags may be missing or inconsistent: publish the mapping and report
+   unclassified games.
+ - Steam-only data may not represent other platforms: limit conclusions to
+   the Steam PC market.
+ - Snapshots change over time: record versions and retain analyzed files.
+ - Source fields may include contact details, and review text may identify
+   people: use only required game-level fields and exclude the reviews file.
+ - Dataset MIT labels do not replace upstream service terms: retain notices
+   and check terms before sharing data.
+
+Dataset notes: ../datasets/raw/README.md

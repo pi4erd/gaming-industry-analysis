@@ -3,7 +3,23 @@
 This is a data analytics project that aims to analyze the current state
 of the gaming industry and highlight its trends.
 
+If you got this repository as a zip file, refer to the
+[Github Repo](https://github.com/pi4erd/gaming-industry-analysis)
+for more complete information about the status and changes, of the project.
+Most changes will be tracked in the `Releases` tab of the github repository.
+
 See [Project Charter](project_charter.txt) for more information.
+
+## Reproduction
+
+To reproduce the project follow these steps:
+ 1. In this repository, create a .env with `KAGGLE_API_TOKEN` set to your
+ Kaggle token.
+ 2. Run `uv run load`. This should load the raw datasets. Preferrably, use the latest version
+ of `uv`, (my version `uv 0.13.6`)
+ 3. ...
+
+More instructions will appear as the project grows.
 
 ## Structure
 
