@@ -1,11 +1,13 @@
 # Raw data sources
 
 Files are downloaded from [sourcelist.txt](sourcelist.txt) by `src/load.py`;
-they are not committed. Source pages and terms were checked on 2026-11-03.
+they are not committed.
 The loader writes a metadata file for each selected dataset alongside
-the raw data. For example, `games.json` produces `games.meta.json`, and
-`steam_games.csv` produces `steam_games.meta.json`. Each meta file is JSON with a
-top-level `datasets` object keyed by the raw file's relative path.
+the raw data.
+For example, `games.json` produces `games.meta.json`, and
+`steam_games.csv` produces `steam_games.meta.json`.
+Each meta file is JSON with a top-level `datasets` object keyed by the
+raw file's relative path.
 
 | Source and selected file | Grain and period | Update |
 | --- | --- | --- |
@@ -25,42 +27,39 @@ Kaggle labels both datasets MIT and links to the
 its copyright and permission notices and provides the data/software as-is.
 The notice names Mark Otto (2013) and Andrew Fong (2017). The first source's
 [scraper repository](https://github.com/FronkonGames/Steam-Games-Scraper/blob/main/LICENSE.md)
-also has an MIT notice, naming Martin Bustos (2022). Keep applicable notices
-when redistributing. These dataset labels do not replace third-party terms.
+also has an MIT notice, naming Martin Bustos (2022).
 
 The first source uses the Steam Web API and SteamSpy. Valve's
 [API terms](https://steamcommunity.com/dev/apiterms) restrict use of Steam
 data and state a 100,000-call daily limit. SteamSpy's
 [method notes](https://steamspy.com/about) say owner counts are estimates and
-warn against trusting values below 30,000. Recheck terms before external
-distribution.
+warn against trusting values below 30,000.
 
-## Privacy and profiling
+## Privacy
 
 The selected files are game-level, not player-level. The first source may
-include support email addresses and free-text descriptions; exclude contact
-fields and unnecessary text. The second source's separate reviews file is not
+include support email addresses and free-text descriptions.
+The second source's separate reviews file is not
 selected; review text can contain identifying details.
+
+## Profiling (metadata)
 
 For each retrieved snapshot, profile rows, columns, types, missing values,
 duplicate rows and IDs, and the observed release-date range. These counts and
-dates are specific to the downloaded version and are not listed here because
-the files have not yet been profiled.
+dates are specific to the downloaded version and are not listed here.
 
 ## Metadata structure
 
 - One JSON file per selected dataset, named from the raw
 filename stem with a `.meta.json` suffix.
-- **`datasets`:** top-level object containing entries keyed by each raw file's
-path relative to the raw data directory.
 - **`source`:** source reference from `sourcelist.txt`.
 - **`sha256`:** SHA-256 hash of the exact downloaded file bytes.
 - **`retrieved_at`:** retrieval timestamp, or `null` when the retrieval date
-is unknown.
+is unknown or uncertain.
 - **`profiled_at`:** timestamp when the metadata profile was generated.
-- **`rows` and `column_count`:** dimensions of the table being profiled.
-- **`columns`:** list of column names.
-- **`types`:** mapping from column name to pandas dtype.
+- **`row_count` and `column_count`:** dimensions of the table being profiled.
+- **`columns`:** list of column names, i.e. shape of the data.
+- **`types`:** mapping from column name to pandas dtype (if applicable).
 - **`missingness`:** mapping from each column to its null count and percentage.
 - **`duplicate_rows`:** count of repeated full rows.
 - **`id_column`:** detected AppID or game ID column, if present.

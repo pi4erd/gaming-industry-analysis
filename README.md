@@ -8,7 +8,8 @@ If you got this repository as a zip file, refer to the
 for more complete information about the status and changes, of the project.
 Most changes will be tracked in the `Releases` tab of the github repository.
 
-See [Project Charter](project_charter.txt) for more information.
+See [Project Charter](project_charter.txt) for more information about
+operational definitions and goals of this project.
 
 ## Reproduction
 
@@ -33,4 +34,7 @@ The structure is as follows:
 
 ## License
 
-Primary license for this project is [`AGPL-3.0-only`](LICENSE.txt)
+Primary license for this project is [`AGPL-3.0-only`](LICENSE.txt).
+
+Dataset license acknowledgements are in dataset
+[README](datasets/raw/README.md).

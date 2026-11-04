@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-11-03
+## Version 0.1.0
 
 This project has moved from a minimal repository skeleton to a more structured data-analysis workflow centered on a clear research question and reproducible data acquisition.
 

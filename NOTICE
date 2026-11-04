@@ -1,0 +1,74 @@
+Third-Party Data and Attribution Notices
+
+This project includes or references data from the sources below. These notices
+identify the sources and preserve relevant attribution; they do not imply
+endorsement by Valve, Steam, SteamSpy, or the dataset contributors.
+
+Steam Web API and Steam data
+
+The Steam Web API Terms of Use identify the Steam Web API, Steam Data, and Valve
+Brand & Links as the property of Valve and its licensors, and state:
+
+Copyright (c) 1996-2010 Valve Corporation. All rights reserved.
+Valve, Steam, the Valve logo and the Steam logo are registered trademarks of
+Valve Corporation.
+
+Terms: https://steamcommunity.com/dev/apiterms
+
+SteamSpy
+
+SteamSpy credits its data to Valve's Web API and identifies itself as a service
+operated by Sergey Galyonkin. The SteamSpy About page displays:
+
+Copyright (c) 2015-2021 Sergey Galyonkin.
+
+SteamSpy describes its owner figures as estimates and warns that values below
+30,000 are unreliable. Its data and estimates are provided by SteamSpy, not
+verified sales figures.
+
+About and methodology: https://steamspy.com/about
+
+Dataset sources
+
+- FronkonGames, "Steam Games Dataset," including games.json; maintained by
+  FronkonGames / Martin Bustos. Kaggle lists the dataset as MIT licensed and
+  identifies a scraper repository whose MIT license states:
+  Copyright (c) 2022 Martin Bustos.
+  Dataset: https://www.kaggle.com/datasets/fronkongames/steam-games-dataset
+  Scraper license: https://github.com/FronkonGames/Steam-Games-Scraper/blob/main/LICENSE.md
+- Hubert Sidorowicz, "Steam Games Dataset All Games," including
+  steam_games.csv. Kaggle lists the dataset as MIT licensed and identifies
+  Hubert Sidorowicz as a dataset contributor.
+  Dataset: https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates
+
+Kaggle links both dataset pages to the following MIT license text. Its named
+copyright holders are reproduced here as written in that linked text; this is
+not a claim that they authored either dataset:
+
+Copyright (c) 2013 Mark Otto.
+Copyright (c) 2017 Andrew Fong.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Linked MIT text: https://www.mit.edu/~amini/LICENSE.md
+
+Kaggle's license labels do not resolve ownership or licensing of underlying
+third-party Steam and SteamSpy data. Check the current dataset pages, upstream
+terms, and notices shipped with each source version before redistribution.
+Sources and terms were checked on 2026-11-04.

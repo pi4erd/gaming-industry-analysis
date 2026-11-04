@@ -3,9 +3,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 from dotenv import load_dotenv
+from typing import Any
 import kagglehub
 import pandas as pd
 
+import re
 import datetime as dt
 import hashlib
 import json
@@ -55,8 +57,14 @@ def _download_kaggle_dataset(source: str, target_dir: pl.Path) -> tuple[pl.Path 
 
 
 def _make_hashable(value):
-    """Make a value hashable for use in duplicate detection."""
+    """Make a value hashable for use in duplicate detection.
+    Normalizes dicts, lists, tuples, and sets into a hashable form (tuple of sorted items).
+
+    Used for duplicate detection in dataframes with unhashable types (like dicts or lists)
+    in object columns.
+    """
     if isinstance(value, dict):
+        # sort to make it consistent
         return tuple(sorted((str(key), _make_hashable(item)) for key, item in value.items()))
     if isinstance(value, (list, tuple)):
         return tuple(_make_hashable(item) for item in value)
@@ -76,19 +84,27 @@ def _profile_dataset(dataset_file: pl.Path) -> dict[str, object]:
     row_count = len(dataframe)
     column_count = len(dataframe.columns)
 
+    # some data is in column-data format, i.e. generally has rows as shape of the data
+    # this ensures we use columns as the shape of the data, and rows as data points
+    # NOTE: might not work for some datasets, so a manual switch might be required
     transposed = column_count > row_count
     if transposed:
         dataframe = dataframe.transpose()
 
-    release_date_column = next(
-        (
-            column
-            for column in dataframe.columns
-            if "release" in "".join(char for char in str(column).lower() if char.isalnum())
-            and "date" in "".join(char for char in str(column).lower() if char.isalnum())
-        ),
-        None,
-    )
+    potential_release_date_columns = [
+        column
+        for column in dataframe.columns
+        if re.search( # search for release date column using regex, heuristic
+            r"release.*date|date.*release",
+            str(column),
+            re.IGNORECASE
+        ) is not None
+    ]
+
+    # first or None if doesn't exist
+    release_date_column = potential_release_date_columns[0] \
+        if potential_release_date_columns else None
+
     if release_date_column is not None:
         release_dates = pd.to_datetime(dataframe[release_date_column], errors="coerce", utc=True)
         valid_release_dates = release_dates.dropna()
@@ -101,10 +117,17 @@ def _profile_dataset(dataset_file: pl.Path) -> dict[str, object]:
     else:
         period_coverage = None
 
-    id_column = next(
-        (column for column in dataframe.columns if "".join(char for char in str(column).lower() if char.isalnum()) in {"appid", "gameid"}),
-        None,
-    )
+    potential_game_id_columns = [
+        column for column in dataframe.columns if re.search(
+            r"app.*id|id.*app|game.*id|id.*game",
+            str(column),
+            re.IGNORECASE
+        )
+    ]
+
+    id_column = potential_game_id_columns[0] \
+        if potential_game_id_columns else None
+    
     missing_values = dataframe.isna().sum(axis=0).tolist()
 
     duplicate_check = dataframe.copy()
@@ -136,18 +159,20 @@ def _save_metadata(dataset_file: pl.Path, source: str, raw_dir: pl.Path, retriev
 
     stem = dataset_file.stem
     metadata_file = raw_dir / (stem + '.meta.json')
-    metadata = json.loads(metadata_file.read_text(encoding="utf-8")) if metadata_file.exists() else {}
-    relative_path = dataset_file.relative_to(raw_dir).as_posix()
+
+    metadata = json.loads(metadata_file.read_text(encoding="utf-8")) \
+        if metadata_file.exists() else {}
+    
     hasher = hashlib.sha256()
     with dataset_file.open("rb") as dataset_stream:
         for chunk in iter(lambda: dataset_stream.read(1024 * 1024), b""):
             hasher.update(chunk)
     file_hash = hasher.hexdigest()
-    previous_entry = metadata.get("datasets", {}).get(relative_path, {})
-    if retrieved_at is None and previous_entry.get("sha256") == file_hash:
-        retrieved_at = previous_entry.get("retrieved_at")
 
-    metadata.setdefault("datasets", {})[relative_path] = {
+    if retrieved_at is None and metadata.get("sha256") == file_hash:
+        retrieved_at = metadata.get("retrieved_at")
+
+    metadata = {
         "source": source,
         "sha256": file_hash,
         "retrieved_at": retrieved_at,
@@ -182,7 +207,8 @@ def main():
                 case "kaggle":
                     dataset_file, downloaded = _download_kaggle_dataset(source, dataset_raw_dir)
                     if dataset_file is not None:
-                        retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat() if downloaded else None
-                        _save_metadata(dataset_file, source, dataset_raw_dir, retrieved_at)
+                        retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat() \
+                            if downloaded else None
+                        _save_metadata(dataset_file, entry, dataset_raw_dir, retrieved_at)
                 case _:
                     raise NotImplementedError(f"Source type {source_type} not implemented.")
