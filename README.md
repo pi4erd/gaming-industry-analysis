@@ -22,6 +22,11 @@ To reproduce the project follow these steps:
 
 More instructions will appear as the project grows.
 
+## AI usage
+
+This project uses AI mainly as a helper in writing code and for help
+with wording in English. The full notice is in [AI Usage](AI_USAGE.md)
+
 ## Structure
 
 The project uses Python as a primary programming language.
@@ -37,4 +42,4 @@ The structure is as follows:
 Primary license for this project is [`AGPL-3.0-only`](LICENSE.txt).
 
 Dataset license acknowledgements are in dataset
-[README](datasets/raw/README.md).
+[README](datasets/raw/README.md) and in [NOTICE](NOTICE).

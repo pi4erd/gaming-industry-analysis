@@ -1,0 +1,277 @@
+{
+  "source": "kaggle:hubertsidorowicz/steam-games-dataset-daily-updates?select=steam_games.csv",
+  "sha256": "c4e7ecc44df254d7ef9c5484f043bedd3aff10b928a0ebfef03aff952c1430f5",
+  "n_bytes": 1073108502,
+  "retrieved_at": "2026-11-04T13:22:44.898000+00:00",
+  "profiled_at": "2026-11-04T14:22:34.400326+00:00",
+  "row_count": 146912,
+  "column_count": 42,
+  "transposed": false,
+  "columns": [
+    "app_id",
+    "name",
+    "release_date",
+    "price",
+    "price_status",
+    "estimated_owners",
+    "developers",
+    "publishers",
+    "genres",
+    "categories",
+    "tags",
+    "positive",
+    "negative",
+    "recommendations",
+    "peak_ccu",
+    "metacritic_score",
+    "user_score",
+    "average_playtime_forever",
+    "median_playtime_forever",
+    "average_playtime_2weeks",
+    "median_playtime_2weeks",
+    "short_description",
+    "about_the_game",
+    "detailed_description",
+    "notes",
+    "achievements",
+    "dlc_count",
+    "packages",
+    "supported_languages",
+    "full_audio_languages",
+    "windows",
+    "mac",
+    "linux",
+    "header_image",
+    "screenshots",
+    "movies",
+    "website",
+    "support_url",
+    "support_email",
+    "metacritic_url",
+    "steam_store_available",
+    "steam_spy_available"
+  ],
+  "types": {
+    "app_id": "int64",
+    "name": "str",
+    "release_date": "str",
+    "price": "float64",
+    "price_status": "str",
+    "estimated_owners": "str",
+    "developers": "str",
+    "publishers": "str",
+    "genres": "str",
+    "categories": "str",
+    "tags": "str",
+    "positive": "int64",
+    "negative": "int64",
+    "recommendations": "float64",
+    "peak_ccu": "int64",
+    "metacritic_score": "float64",
+    "user_score": "int64",
+    "average_playtime_forever": "int64",
+    "median_playtime_forever": "int64",
+    "average_playtime_2weeks": "int64",
+    "median_playtime_2weeks": "int64",
+    "short_description": "str",
+    "about_the_game": "str",
+    "detailed_description": "str",
+    "notes": "str",
+    "achievements": "float64",
+    "dlc_count": "int64",
+    "packages": "str",
+    "supported_languages": "str",
+    "full_audio_languages": "str",
+    "windows": "object",
+    "mac": "object",
+    "linux": "object",
+    "header_image": "str",
+    "screenshots": "str",
+    "movies": "str",
+    "website": "str",
+    "support_url": "str",
+    "support_email": "str",
+    "metacritic_url": "str",
+    "steam_store_available": "bool",
+    "steam_spy_available": "bool"
+  },
+  "missingness": {
+    "app_id": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "name": {
+      "count": 16,
+      "percent": 0.010890873448050535
+    },
+    "release_date": {
+      "count": 82,
+      "percent": 0.05581572642125898
+    },
+    "price": {
+      "count": 1385,
+      "percent": 0.9427412328468743
+    },
+    "price_status": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "estimated_owners": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "developers": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "publishers": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "genres": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "categories": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "tags": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "positive": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "negative": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "recommendations": {
+      "count": 46492,
+      "percent": 31.646155521672835
+    },
+    "peak_ccu": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "metacritic_score": {
+      "count": 55242,
+      "percent": 37.60210193857547
+    },
+    "user_score": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "average_playtime_forever": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "median_playtime_forever": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "average_playtime_2weeks": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "median_playtime_2weeks": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "short_description": {
+      "count": 8331,
+      "percent": 5.670741668481813
+    },
+    "about_the_game": {
+      "count": 8422,
+      "percent": 5.7326835112176
+    },
+    "detailed_description": {
+      "count": 8404,
+      "percent": 5.720431278588543
+    },
+    "notes": {
+      "count": 119614,
+      "percent": 81.4188085384448
+    },
+    "achievements": {
+      "count": 23910,
+      "percent": 16.275049008930516
+    },
+    "dlc_count": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "packages": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "supported_languages": {
+      "count": 29,
+      "percent": 0.019739708124591592
+    },
+    "full_audio_languages": {
+      "count": 47876,
+      "percent": 32.58821607492921
+    },
+    "windows": {
+      "count": 14,
+      "percent": 0.009529514267044216
+    },
+    "mac": {
+      "count": 14,
+      "percent": 0.009529514267044216
+    },
+    "linux": {
+      "count": 14,
+      "percent": 0.009529514267044216
+    },
+    "header_image": {
+      "count": 97,
+      "percent": 0.06602592027880637
+    },
+    "screenshots": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "movies": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "website": {
+      "count": 90405,
+      "percent": 61.53683837943803
+    },
+    "support_url": {
+      "count": 84035,
+      "percent": 57.20090938793291
+    },
+    "support_email": {
+      "count": 24968,
+      "percent": 16.99520801568286
+    },
+    "metacritic_url": {
+      "count": 142617,
+      "percent": 97.07648115878894
+    },
+    "steam_store_available": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "steam_spy_available": {
+      "count": 0,
+      "percent": 0.0
+    }
+  },
+  "duplicate_rows": 0,
+  "id_column": "app_id",
+  "duplicate_id_rows": 0,
+  "period_coverage": {
+    "column": "release_date",
+    "start": "1997-06-30T00:00:00+00:00",
+    "end": "2026-11-03T00:00:00+00:00",
+    "valid_dates": 146830
+  }
+}

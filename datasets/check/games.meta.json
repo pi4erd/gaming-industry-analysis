@@ -1,0 +1,277 @@
+{
+  "source": "kaggle:fronkongames/steam-games-dataset?select=games.json",
+  "sha256": "177c5731ce042d5b957afcb6a315e80aeb5412d4612588b770d349b152d8ac0e",
+  "n_bytes": 994473424,
+  "retrieved_at": "2026-11-04T13:22:01.892246+00:00",
+  "profiled_at": "2026-11-04T14:21:50.886595+00:00",
+  "row_count": 147352,
+  "column_count": 42,
+  "transposed": true,
+  "columns": [
+    "name",
+    "release_date",
+    "required_age",
+    "price",
+    "dlc_count",
+    "detailed_description",
+    "about_the_game",
+    "short_description",
+    "reviews",
+    "header_image",
+    "website",
+    "support_url",
+    "support_email",
+    "windows",
+    "mac",
+    "linux",
+    "metacritic_score",
+    "metacritic_url",
+    "achievements",
+    "recommendations",
+    "notes",
+    "supported_languages",
+    "full_audio_languages",
+    "packages",
+    "developers",
+    "publishers",
+    "categories",
+    "genres",
+    "screenshots",
+    "movies",
+    "user_score",
+    "score_rank",
+    "positive",
+    "negative",
+    "estimated_owners",
+    "average_playtime_forever",
+    "average_playtime_2weeks",
+    "median_playtime_forever",
+    "median_playtime_2weeks",
+    "discount",
+    "peak_ccu",
+    "tags"
+  ],
+  "types": {
+    "name": "object",
+    "release_date": "object",
+    "required_age": "object",
+    "price": "object",
+    "dlc_count": "object",
+    "detailed_description": "object",
+    "about_the_game": "object",
+    "short_description": "object",
+    "reviews": "object",
+    "header_image": "object",
+    "website": "object",
+    "support_url": "object",
+    "support_email": "object",
+    "windows": "object",
+    "mac": "object",
+    "linux": "object",
+    "metacritic_score": "object",
+    "metacritic_url": "object",
+    "achievements": "object",
+    "recommendations": "object",
+    "notes": "object",
+    "supported_languages": "object",
+    "full_audio_languages": "object",
+    "packages": "object",
+    "developers": "object",
+    "publishers": "object",
+    "categories": "object",
+    "genres": "object",
+    "screenshots": "object",
+    "movies": "object",
+    "user_score": "object",
+    "score_rank": "object",
+    "positive": "object",
+    "negative": "object",
+    "estimated_owners": "object",
+    "average_playtime_forever": "object",
+    "average_playtime_2weeks": "object",
+    "median_playtime_forever": "object",
+    "median_playtime_2weeks": "object",
+    "discount": "object",
+    "peak_ccu": "object",
+    "tags": "object"
+  },
+  "missingness": {
+    "name": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "release_date": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "required_age": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "price": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "dlc_count": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "detailed_description": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "about_the_game": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "short_description": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "reviews": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "header_image": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "website": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "support_url": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "support_email": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "windows": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "mac": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "linux": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "metacritic_score": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "metacritic_url": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "achievements": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "recommendations": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "notes": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "supported_languages": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "full_audio_languages": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "packages": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "developers": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "publishers": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "categories": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "genres": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "screenshots": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "movies": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "user_score": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "score_rank": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "positive": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "negative": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "estimated_owners": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "average_playtime_forever": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "average_playtime_2weeks": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "median_playtime_forever": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "median_playtime_2weeks": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "discount": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "peak_ccu": {
+      "count": 0,
+      "percent": 0.0
+    },
+    "tags": {
+      "count": 0,
+      "percent": 0.0
+    }
+  },
+  "duplicate_rows": 7,
+  "id_column": null,
+  "duplicate_id_rows": null,
+  "period_coverage": {
+    "column": "release_date",
+    "start": "1997-06-30T00:00:00+00:00",
+    "end": "2026-12-01T00:00:00+00:00",
+    "valid_dates": 147352
+  }
+}

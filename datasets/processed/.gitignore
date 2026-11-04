@@ -1,2 +1,3 @@
 *.csv
 *.json
+!*.meta.json

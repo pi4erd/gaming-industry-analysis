@@ -131,7 +131,7 @@ def _profile_dataset(dataset_file: pl.Path) -> dict[str, object]:
     missing_values = dataframe.isna().sum(axis=0).tolist()
 
     duplicate_check = dataframe.copy()
-    for column in dataframe.select_dtypes(include=["object"]).columns:
+    for column in dataframe.select_dtypes(include=["object", "str"]).columns:
         duplicate_check[column] = dataframe[column].map(_make_hashable)
 
     return {
@@ -174,6 +174,7 @@ def _save_metadata(dataset_file: pl.Path, source: str, raw_dir: pl.Path, retriev
 
     metadata = {
         "source": source,
+        "n_bytes": os.path.getsize(dataset_file),
         "sha256": file_hash,
         "retrieved_at": retrieved_at,
         "profiled_at": dt.datetime.now(dt.timezone.utc).isoformat(),
