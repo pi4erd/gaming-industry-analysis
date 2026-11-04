@@ -16,8 +16,8 @@ operational definitions and goals of this project.
 To reproduce the project follow these steps:
  1. In this repository, create a .env with `KAGGLE_API_TOKEN` set to your
  Kaggle token.
- 2. Run `uv run load`. This should load the raw datasets. Preferrably, use the latest version
- of `uv`, (my version `uv 0.13.6`)
+ 2. Run `uv run src/load.py`. This should load the raw datasets.
+ Preferrably, use the latest version of `uv`, (my version `uv 0.13.6`)
  3. ...
 
 More instructions will appear as the project grows.

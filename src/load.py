@@ -212,3 +212,7 @@ def main():
                         _save_metadata(dataset_file, entry, dataset_raw_dir, retrieved_at)
                 case _:
                     raise NotImplementedError(f"Source type {source_type} not implemented.")
+
+
+if __name__ == "__main__":
+    main()
