@@ -1,2 +1,2 @@
-kaggle:fronkongames/steam-games-dataset?select=games.json
-kaggle:hubertsidorowicz/steam-games-dataset-daily-updates?select=steam_games.csv
+fronkongames.json:gdrive:https://drive.google.com/file/d/1gZD6G-lOUS_0t-kFTEr3VijdvIfbrf-z/view?usp=drive_link
+hubert.csv:gdrive:https://drive.google.com/file/d/1W46WBZ4pqLxFn6HSB9kcQGofjUT6LF_e/view?usp=drive_link

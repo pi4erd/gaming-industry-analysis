@@ -4,7 +4,7 @@
 
 from dotenv import load_dotenv
 from typing import Any
-import kagglehub
+import gdown
 import pandas as pd
 
 import re
@@ -14,46 +14,7 @@ import json
 import pathlib as pl
 import os
 import urllib.parse
-
-
-def _download_kaggle_dataset(source: str, target_dir: pl.Path) -> tuple[pl.Path | None, bool]:
-    # the ? is used to select a specific file from the dataset
-    # must be included in the format
-    dataset, _, query = source.partition("?")
-    dataset_parts = dataset.strip("/").split("/")
-    if len(dataset_parts) != 2 or any(part in ("", ".", "..") for part in dataset_parts):
-        raise ValueError(f"Invalid Kaggle dataset reference: {source}")
-
-    selected_files = urllib.parse.parse_qs(query).get("select", [])
-    if len(selected_files) > 1:
-        raise ValueError(f"Only one 'select' file is supported per source: {source}")
-
-    selected_file = selected_files[0] if selected_files else None
-    if selected_file:
-        selected_path = pl.PurePosixPath(selected_file)
-        if selected_path.is_absolute() or ".." in selected_path.parts:
-            raise ValueError(f"Invalid selected file path: {selected_file}")
-        existing_file = target_dir.joinpath(*selected_path.parts)
-        if existing_file.is_file():
-            print(f"Already downloaded; skipping: {existing_file}")
-            return existing_file, False
-
-    if not os.environ.get("KAGGLE_API_TOKEN"):
-        raise RuntimeError("KAGGLE_API_TOKEN is required to download Kaggle datasets.")
-
-    kagglehub.dataset_download(
-        "/".join(dataset_parts),
-        path=selected_file,
-        output_dir=str(target_dir),
-        force_download=True,
-    )
-    if not selected_file:
-        return None, True
-
-    downloaded_file = target_dir.joinpath(*pl.PurePosixPath(selected_file).parts)
-    if not downloaded_file.is_file():
-        raise FileNotFoundError(f"Downloaded dataset file not found: {downloaded_file}")
-    return downloaded_file, True
+import zipfile
 
 
 def _make_hashable(value):
@@ -154,7 +115,12 @@ def _profile_dataset(dataset_file: pl.Path) -> dict[str, object]:
     }
 
 
-def _save_metadata(dataset_file: pl.Path, source: str, raw_dir: pl.Path, retrieved_at: str | None) -> None:
+def _save_metadata(
+    dataset_file: pl.Path,
+    source: str,
+    raw_dir: pl.Path,
+    retrieved_at: dt.datetime | str | None
+) -> None:
     print("Generating metadata for dataset:", dataset_file)
 
     stem = dataset_file.stem
@@ -172,6 +138,9 @@ def _save_metadata(dataset_file: pl.Path, source: str, raw_dir: pl.Path, retriev
     if retrieved_at is None and metadata.get("sha256") == file_hash:
         retrieved_at = metadata.get("retrieved_at")
 
+    if isinstance(retrieved_at, dt.datetime):
+        retrieved_at = retrieved_at.isoformat()
+
     metadata = {
         "source": source,
         "n_bytes": os.path.getsize(dataset_file),
@@ -181,6 +150,30 @@ def _save_metadata(dataset_file: pl.Path, source: str, raw_dir: pl.Path, retriev
         **_profile_dataset(dataset_file),
     }
     metadata_file.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+
+
+def _download_google(file: pl.Path, url: str) -> pl.Path:
+    _ = gdown.download(url, str(file))
+
+    if not file.exists():
+        raise RuntimeError("File failed to download!")
+    
+    return file
+
+
+def unzip(file: pl.Path, member: str | None=None) -> pl.Path:
+    with zipfile.ZipFile(file) as z:
+        names = z.namelist()
+        if len(names) == 0:
+            raise ValueError("Zip file empty.")
+
+        if not member:
+            if len(names) != 1:
+                raise ValueError(f"More than one file exists in {file}. Choose a member.")
+            member = names[0]
+
+        z.extract(member, file.parent)
+        return file.parent / member
 
 
 def main():
@@ -201,18 +194,37 @@ def main():
             if ":" not in entry:
                 raise ValueError(f"Invalid source on line {line_number}: expected 'type:source'.")
 
-            source_type, source = entry.split(":", maxsplit=1)
-            print(f"Loading dataset '{source_type}': {source}")
+            # <key>:<service>:<extension>:<url>
+            # e.g. name:gdrive:zip:<url>, or name:direct:csv:<url>
+            filename, service, link = line.split(':', 2)
 
-            match source_type:
-                case "kaggle":
-                    dataset_file, downloaded = _download_kaggle_dataset(source, dataset_raw_dir)
-                    if dataset_file is not None:
-                        retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat() \
-                            if downloaded else None
-                        _save_metadata(dataset_file, entry, dataset_raw_dir, retrieved_at)
-                case _:
-                    raise NotImplementedError(f"Source type {source_type} not implemented.")
+            file = dataset_raw_dir / filename
+
+            retrieved_at = None
+
+            if not file.exists():
+                match service:
+                    case 'gdrive':
+                        try:
+                            file = _download_google(file, link)
+                        except (gdown.FileURLRetrievalError, gdown.DownloadError) as e:
+                            print(f"Failed to download source '{filename}': {e}")
+                            continue
+                    case _:
+                        raise NotImplementedError(f"Unimplemented service {service}")
+                retrieved_at = dt.datetime.now(dt.timezone.utc)
+                
+                print(f"{file}: downloaded and unpacked.")
+            else:
+                print(f"{file}: already downloaded. Skipping download.")
+            
+            _save_metadata(
+                file,
+                entry,
+                dataset_raw_dir,
+                retrieved_at,
+            )
+
 
 
 if __name__ == "__main__":

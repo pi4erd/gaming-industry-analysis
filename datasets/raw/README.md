@@ -6,13 +6,11 @@ The loader writes a metadata file for each selected dataset alongside
 the raw data.
 For example, `games.json` produces `games.meta.json`, and
 `steam_games.csv` produces `steam_games.meta.json`.
-Each meta file is JSON with a top-level `datasets` object keyed by the
-raw file's relative path.
 
-| Source and selected file | Grain and period | Update |
-| --- | --- | --- |
-| [FronkonGames Steam Games Dataset](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset), `games.json` | One published Steam game per AppID. Current catalogue snapshot; release-date min/max must be measured from the downloaded file. | Weekly |
-| [Hubert Sidorowicz Steam Games Dataset](https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates), `steam_games.csv` | One game per `app_id`. Current catalogue snapshot; release-date min/max must be measured from the downloaded file. | Daily |
+| Source and selected file | Grain and period | Update | Last Snapshot | Notes |
+| --- | --- | --- | --- | --- |
+| [FronkonGames Steam Games Dataset](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset), `games.json` | One game per AppID (index). Period is an aggregate min/max of release dates of the dataset. | Stable | 2026-11-06 | |
+| [Hubert Sidorowicz Steam Games Dataset](https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates), `steam_games.csv` | One game per `app_id`. Period is an aggregate min/max of release dates of the dataset. | Stable | 2026-11-06 | |
 
 The first source combines Steam and SteamSpy data and excludes DLC and other
 non-game products. The second combines public-source metadata and includes
@@ -40,7 +38,7 @@ warn against trusting values below 30,000.
 The selected files are game-level, not player-level. The first source may
 include support email addresses and free-text descriptions.
 The second source's separate reviews file is not
-selected; review text can contain identifying details.
+used as review text can contain identifying details.
 
 ## Profiling (metadata)
 

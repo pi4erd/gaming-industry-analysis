@@ -1,9 +1,9 @@
 {
-  "source": "kaggle:fronkongames/steam-games-dataset?select=games.json",
-  "sha256": "177c5731ce042d5b957afcb6a315e80aeb5412d4612588b770d349b152d8ac0e",
+  "source": "fronkongames.json:gdrive:https://drive.google.com/file/d/1gZD6G-lOUS_0t-kFTEr3VijdvIfbrf-z/view?usp=drive_link",
   "n_bytes": 994473424,
-  "retrieved_at": "2026-11-04T13:22:01.892246+00:00",
-  "profiled_at": "2026-11-04T14:21:50.886595+00:00",
+  "sha256": "177c5731ce042d5b957afcb6a315e80aeb5412d4612588b770d349b152d8ac0e",
+  "retrieved_at": "2026-11-06T17:50:57.982454+00:00",
+  "profiled_at": "2026-11-06T17:50:59.762746+00:00",
   "row_count": 147352,
   "column_count": 42,
   "transposed": true,

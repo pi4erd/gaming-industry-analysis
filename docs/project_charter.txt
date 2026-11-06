@@ -34,24 +34,11 @@ recommendation by the deadline; the thresholds are project rules, not industry
 standards.
 
 Analysis plan
-1. Download both files and record retrieval date, dataset version, and hashes.
-2. Profile rows, columns, types, missing values, duplicates, and release dates.
+1. Download files and record retrieval date and hashes.
+2. Profile rows, columns, types, missing values, duplicates, and release dates, etc.
 3. Standardize RPG/mode labels and owner ranges; report excluded and missing
    records.
 4. Compare counts, reach rates, and median owner estimates by mode, source,
    and release period; apply the decision rule and explain limitations.
 
-Risk register
- - Owner estimates are uncertain and are not sales: use the 30,000 cutoff and
-   do not infer revenue.
- - Tags may be missing or inconsistent: publish the mapping and report
-   unclassified games.
- - Steam-only data may not represent other platforms: limit conclusions to
-   the Steam PC market.
- - Snapshots change over time: record versions and retain analyzed files.
- - Source fields may include contact details, and review text may identify
-   people: use only required game-level fields and exclude the reviews.
- - Dataset MIT labels do not replace upstream service terms: retain notices
-   and check terms before sharing data.
-
-Dataset notes: ../datasets/raw/README.md
+Dataset info: ../datasets/raw/README.md

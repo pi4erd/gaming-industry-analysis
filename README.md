@@ -18,7 +18,9 @@ To reproduce the project follow these steps:
  Kaggle token.
  2. Run `uv run src/load.py`. This should load the raw datasets.
  Preferrably, use the latest version of `uv`, (my version `uv 0.13.6`)
- 3. ...
+ 3. Run `uv run src/check_raw.py`. This should verify that datasets are
+ up to date and valid by comparing their loaded checksums to the check metadata.
+ 4. `TODO: execute pipeline to build a final table and reconciliation table on both sources.`
 
 More instructions will appear as the project grows.
 

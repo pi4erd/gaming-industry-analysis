@@ -9,8 +9,8 @@ authors = [
 requires-python = ">=3.14"
 license = "AGPL-3.0-only"
 dependencies = [
+    "gdown>=6.5.1",
     "ipykernel>=7.4.0",
-    "kagglehub>=1.0.3",
     "numpy>=2.5.4",
     "pandas>=3.1.0",
     "python-dotenv>=1.2.4",

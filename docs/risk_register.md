@@ -1,0 +1,8 @@
+# Risk register
+
+| # | Risk | Category | Affected groups | Likelihood / impact | Mitigation | Evidence | Stop condition | Status |
+|---|---|---|---|---|---|---|---|---|
+| R1 | Raw files or `.env` may expose contact details or credentials. | security | Game developers; account owner | Low likelihood; high impact. | Keep credentials in `.env` and exclude contact fields from published outputs. | [`.gitignore`](../.gitignore); [datasets/raw/.gitignore](../datasets/raw/.gitignore); [datasets/raw/README.md](../datasets/raw/README.md) | Stop sharing if release files contain a credential or contact detail. | mitigated (2026-11-06) |
+| R2 | Input changes or unreproducible processing may invalidate the comparison. | integrity | Analyst; decision-makers | Medium likelihood; high impact. | Run raw-data checks and record dataset versions before analysis. | [src/check_raw.py](../src/check_raw.py); [src/load.py](../src/load.py) | Stop if checks fail or the input snapshot cannot be identified. | open (2026-11-06) |
+| R3 | Findings may be generalized beyond the Steam PC market. | misuse | Product Director; target players | Medium likelihood; high impact. | Limit conclusions to Steam PC. | [docs/project_charter.txt](project_charter.txt) | Withdraw claims applied beyond Steam PC. | mitigated (2026-11-06) |
+| R4 | Owner estimates are inaccurate and may poorly represent sales. | misuse | Product Director; finance leads | Medium likelihood; high impact. | Use the 30,000-owner cutoff and do not infer revenue. | [docs/project_charter.txt](project_charter.txt); [datasets/raw/README.md](../datasets/raw/README.md) | Revise any result that treats estimates below 30,000 as reliable or infers revenue. | mitigated (2026-11-06) |
