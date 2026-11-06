@@ -50,6 +50,8 @@ def main():
 
     if not dataset_raw_dir.exists():
         raise FileNotFoundError("Dataset raw directory doesn't exist!")
+    
+    all_checks_passed = True
 
     for item in dataset_raw_dir.iterdir():
         if item.suffix not in [".json", ".csv"]:
@@ -98,14 +100,17 @@ def main():
                 "row_count",
             )
 
+            # breaking structure changes, might need to fix code if fails
             check_result = (
-                checksum_check
-                and col_count_check
+                col_count_check
                 and columns_check
             )
 
+            # data modifications, results might differ if fails
             optional_checks = (
-                n_bytes_check and row_count_check
+                n_bytes_check
+                and row_count_check
+                and checksum_check
             )
 
             if not check_result:
@@ -114,14 +119,24 @@ def main():
                     "Datasets have different structure. "
                     "Scripts may not work and may need to be updated."
                 )
+                all_checks_passed = False
                 continue
             
             if not optional_checks:
                 print(f"{item} failed the optional check.")
                 print("Results may differ slightly from baseline in this repository.")
+                all_checks_passed = False
                 continue
             
             print(f"{item}: all checks passed.")
+    
+    if not all_checks_passed:
+        print("FAIL: One or more checks failed.")
+        exit(1)
+    else:
+        print("PASS: All checks passed.")
+
+    exit(0)
 
 
 if __name__ == "__main__":
