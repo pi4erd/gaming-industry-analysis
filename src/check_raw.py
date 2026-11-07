@@ -11,33 +11,51 @@ import hashlib
 import json
 import pathlib as pl
 import os
-import json
 
 
 def _check(
-    meta_file: pl.Path,
-    check_file: pl.Path,
+    meta_file: pl.Path | None,
+    check_file: pl.Path | None,
     meta: Any,
     check_meta: Any,
     field_name: str,
+    allow_print: bool = True
 ) -> bool:
     value = meta.get(field_name, None)
     expected = check_meta.get(field_name, None)
 
     if expected is None:
         # this is a soft signal to the repo owner to fix the checks
-        print(f"WARN: value of {field_name} is missing in {check_file}. Outdated?")
+        if allow_print: print(f"WARN: value of {field_name} is missing in {check_file}. Outdated?")
         return True
     
-    if expected != value:
-        print(
-            f"{meta_file}: check failed for field '{field_name}' " + 
-            f"(got {value}, but {expected} was expected)."
-        )
+    if value != expected:
+        if allow_print:
+            print(
+                f"{meta_file}: check failed for field '{field_name}' " + 
+                f"(got {value}, but {expected} was expected)."
+            )
         return False
     
     return True
 
+
+def _run_negative_control(check_dir: pl.Path) -> None:
+    meta1 = json.loads((check_dir / 'fronkongames.meta.json').read_text("utf-8"))
+    meta2 = json.loads((check_dir / 'hubert.meta.json').read_text("utf-8"))
+    
+    # only checksum because we *know* two files are different.
+    # we assume, but this should be a check enough
+    bad_checksum = _check(None, None, meta1, meta2, "sha256", False)
+    
+    if_true_then_fail = (
+        bad_checksum
+    )
+    
+    if if_true_then_fail:
+        raise RuntimeError("FAIL: negative control test failed.")
+    
+    print("Negative control passed.")
 
 
 def main():
@@ -47,6 +65,8 @@ def main():
     check_dir = pl.Path(
         os.environ.get("DATASET_CHECK_DIR") or "datasets/check/"
     )
+
+    _run_negative_control(check_dir)
 
     if not dataset_raw_dir.exists():
         raise FileNotFoundError("Dataset raw directory doesn't exist!")
@@ -132,11 +152,9 @@ def main():
     
     if not all_checks_passed:
         print("FAIL: One or more checks failed.")
-        exit(1)
+        raise SystemExit(1)
     else:
         print("PASS: All checks passed.")
-
-    exit(0)
 
 
 if __name__ == "__main__":

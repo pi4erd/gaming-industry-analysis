@@ -16,17 +16,15 @@ operational definitions and goals of this project.
 To reproduce the project follow these steps:
  1. In this repository, create a .env with `KAGGLE_API_TOKEN` set to your
  Kaggle token.
- 2. Run `uv run src/load.py`. This should load the raw datasets.
- Preferrably, use the latest version of `uv`, (my version `uv 0.13.6`)
- 3. Run `uv run src/check_raw.py`. This should verify that datasets are
- up to date and valid by comparing their loaded checksums to the check metadata.
- 4. `TODO: execute pipeline to build a final table and reconciliation table on both sources.`
-
-More instructions will appear as the project grows.
+ 2. Run `uv run src/pipeline.py`. This should run the complete reproducible
+ pipeline. Preferrably, use the latest version of `uv`, (my version `uv 0.13.6`).
+ 
+The pipeline should run the complete analysis and loading together, and stop if
+any step fails.
 
 ## AI usage
 
-This project uses AI mainly as a helper in writing code and for help
+This project uses AI mainly as a helper and for help
 with wording in English. The full notice is in [AI Usage](AI_USAGE.md)
 
 ## Structure

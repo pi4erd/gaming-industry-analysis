@@ -1,0 +1,81 @@
+{
+  "source_counts": {
+    "fronkongames_rows": 147352,
+    "fronkongames_distinct_keys": 147352,
+    "hubert_rows": 147490,
+    "hubert_distinct_keys": 147490
+  },
+  "key_integration": {
+    "matched_keys": 146230,
+    "match_rate_matched_over_distinct_key_union": 0.9839716846553441,
+    "expected_merged_distinct_keys": 148612,
+    "unmatched_fronkongames_keys": {
+      "count": 1122,
+      "sample": [
+        "1033030",
+        "1033170",
+        "1091260",
+        "1138080",
+        "1219770",
+        "1225220",
+        "1246350",
+        "1297570",
+        "1315390",
+        "1343620"
+      ]
+    },
+    "unmatched_hubert_keys": {
+      "count": 1260,
+      "sample": [
+        "1066070",
+        "1172690",
+        "1334150",
+        "1460810",
+        "1582930",
+        "1669180",
+        "1686230",
+        "1712640",
+        "1779750",
+        "1786720"
+      ]
+    }
+  },
+  "duplicate_reports": {
+    "fronkongames": {
+      "rows": 2779,
+      "distinct_keys": 2779,
+      "distinct_names": 1259
+    },
+    "hubert": {
+      "rows": 0,
+      "distinct_keys": 0,
+      "distinct_names": 0
+    }
+  },
+  "conflicts": {
+    "total_conflicting_values": 1205036,
+    "columns_with_conflicts": 37,
+    "top_columns": [
+      {
+        "column": "screenshots",
+        "count": 140209
+      },
+      {
+        "column": "supported_languages",
+        "count": 137848
+      },
+      {
+        "column": "achievements",
+        "count": 122417
+      },
+      {
+        "column": "packages",
+        "count": 117894
+      },
+      {
+        "column": "recommendations",
+        "count": 100112
+      }
+    ]
+  }
+}

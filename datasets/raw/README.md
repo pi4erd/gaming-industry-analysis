@@ -4,19 +4,27 @@ Files are downloaded from [sourcelist.txt](sourcelist.txt) by `src/load.py`;
 they are not committed.
 The loader writes a metadata file for each selected dataset alongside
 the raw data.
-For example, `games.json` produces `games.meta.json`, and
-`steam_games.csv` produces `steam_games.meta.json`.
+For example, `fronkongames.json` produces `fronkongames.meta.json`, and
+`hubert.csv` produces `hubert.meta.json`.
 
 | Source and selected file | Grain and period | Update | Last Snapshot | Notes |
 | --- | --- | --- | --- | --- |
-| [FronkonGames Steam Games Dataset](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset), `games.json` | One game per AppID (index). Period is an aggregate min/max of release dates of the dataset. | Stable | 2026-11-06 | |
-| [Hubert Sidorowicz Steam Games Dataset](https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates), `steam_games.csv` | One game per `app_id`. Period is an aggregate min/max of release dates of the dataset. | Stable | 2026-11-06 | |
+| [FronkonGames Steam Games Dataset](https://www.kaggle.com/datasets/fronkongames/steam-games-dataset), `games.json` | One game per app ID (index). Period is an aggregate min/max of release dates of the dataset. | Stable | See metadata | |
+| [Hubert Sidorowicz Steam Games Dataset](https://www.kaggle.com/datasets/hubertsidorowicz/steam-games-dataset-daily-updates), `steam_games.csv` | One game per `app_id`. Period is an aggregate min/max of release dates of the dataset. | Stable | See metadata | |
 
 The first source combines Steam and SteamSpy data and excludes DLC and other
 non-game products. The second combines public-source metadata and includes
 player statistics and aggregate review counts. Both provide owner estimates;
 these are not verified sales or active-player counts. Each file is a snapshot,
 not a time series.
+
+## Acquiring
+
+[sourcelist.txt](sourcelist.txt) contains data sources in different formats.
+The datasets are sourced from personal Google Drive. This is done
+to stabilize the sources and separate repo from data because of the sizes of
+those datasets. These datasets were downloaded from their respective sources
+before being put into Google Drive.
 
 ## License and terms
 
@@ -59,25 +67,17 @@ is unknown or uncertain.
 - **`columns`:** list of column names, i.e. shape of the data.
 - **`types`:** mapping from column name to pandas dtype (if applicable).
 - **`missingness`:** mapping from each column to its null count and percentage.
-- **`duplicate_rows`:** count of repeated full rows.
-- **`id_column`:** detected AppID or game ID column, if present.
-- **`duplicate_id_rows`:** count of rows whose detected ID appears more than
-once, or `null` when no supported ID column is found.
+- **`id_column`:** detected AppID or game ID column, if present. *Unused.*
 - **`period_coverage`:** detected release-date column, minimum and maximum
 valid dates, and valid-date count; `null` when no matching column is found.
+- **`n_bytes`:** number of bytes (size) of a specific dataset.
 - **`transposed`:** whether the loader transposed the table before profiling.
-This field is used because the data returned sometimes comes in column-data format,
-not in row-data format that is usually expected.
+This field is used because the data returned sometimes comes in column-data
+format, not in row-data format that is usually expected.
 
 ### Notes
 
-- A retrieval timestamp is set when the loader downloads the file. If a file
-already exists and its hash matches the previous metadata entry, its previous
-retrieval timestamp is retained. Otherwise its retrieval timestamp is
-`null`; the loader cannot infer when an existing file was obtained.
 - The loader transposes a table when its initial column count exceeds its row
 count. The profile's dimensions, columns, types, and other statistics then
 describe the transposed table.
 - Nested JSON values are normalized for duplicate checks.
-- The current loader records the Kaggle source reference but not the Kaggle
-dataset version.

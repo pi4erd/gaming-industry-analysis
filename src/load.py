@@ -91,10 +91,6 @@ def _profile_dataset(dataset_file: pl.Path) -> dict[str, object]:
     
     missing_values = dataframe.isna().sum(axis=0).tolist()
 
-    duplicate_check = dataframe.copy()
-    for column in dataframe.select_dtypes(include=["object", "str"]).columns:
-        duplicate_check[column] = dataframe[column].map(_make_hashable)
-
     return {
         "row_count": int(len(dataframe)),
         "column_count": int(len(dataframe.columns)),
@@ -108,9 +104,7 @@ def _profile_dataset(dataset_file: pl.Path) -> dict[str, object]:
             }
             for column, missing_count in zip(dataframe.columns, missing_values)
         },
-        "duplicate_rows": int(duplicate_check.duplicated().sum()),
         "id_column": str(id_column) if id_column is not None else None,
-        "duplicate_id_rows": int(duplicate_check[id_column].duplicated(keep=False).sum()) if id_column is not None else None,
         "period_coverage": period_coverage,
     }
 
