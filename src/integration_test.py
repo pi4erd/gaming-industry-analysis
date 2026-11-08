@@ -85,6 +85,7 @@ def main():
     source_files = [
         RAW_DIR / "fronkongames.json",
         RAW_DIR / "hubert.csv",
+        PROCESSED_DIR / "merged.json",
         PROCESSED_DIR / "duplicates_raw_games.csv",
         PROCESSED_DIR / "duplicates_raw_games_daily.csv",
         PROCESSED_DIR / "conflict_counts.csv",
@@ -103,10 +104,14 @@ def main():
     unmatched_games = games_keys - daily_key_set
     unmatched_daily = daily_key_set - games_keys
     all_keys = games_keys | daily_key_set
+    
+    df_merged = pd.read_json(PROCESSED_DIR / 'merged.json')
 
     print("Source counts:")
     print(f"  Fronkongames rows: {len(games):,} ({len(games_keys):,} distinct keys)")
     print(f"  Hubert rows: {len(daily_keys):,} ({len(daily_key_set):,} distinct keys)")
+    print("Post-integration:")
+    print(f"   Row count: {len(df_merged):,}")
     print("Key integration:")
     print(f"  Matched keys: {len(matched_keys):,}")
     print(f"  Match rate (matched / distinct-key union): {len(matched_keys) / len(all_keys):.2%}")

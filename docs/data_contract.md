@@ -21,6 +21,7 @@
 | Owner | Project analyst. | Me. |
 | Validation | Check source structure, snapshot hashes, and integration baseline. | All are included in tests and checks in `src` directory. |
 
-Analysis definitions and decision rules are specified in the
-[project charter](project_charter.txt). Source-specific metadata and provenance
-are described in the [raw data documentation](../datasets/raw/README.md).
+Analysis definitions are specified in the [project charter](project_charter.txt)
+and decision rules are in [decision charter](decision_charter.md).
+Source-specific metadata and origins are described in the
+[raw data documentation](../datasets/raw/README.md).
