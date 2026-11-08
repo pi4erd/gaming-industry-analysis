@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 from dotenv import load_dotenv
-from typing import Any
+from operator import itemgetter
 import gdown
 import pandas as pd
 
@@ -114,7 +114,7 @@ def _save_metadata(
     source: str,
     raw_dir: pl.Path,
     retrieved_at: dt.datetime | str | None
-) -> None:
+) -> dict:
     print("Generating metadata for dataset:", dataset_file)
 
     stem = dataset_file.stem
@@ -144,6 +144,20 @@ def _save_metadata(
         **_profile_dataset(dataset_file),
     }
     metadata_file.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    
+    return metadata
+
+
+def _save_checksum(file: pl.Path, checksums: dict[str, str]):
+    with open(file, 'w') as f:
+        # Sort is important for consistent comparison results in src/check_raw.py
+        checksums_list = sorted(
+            checksums.items(),
+            key=itemgetter(0)
+        )
+        
+        for filename, csum in checksums_list:
+            f.write(f"{csum}  {filename}\n")
 
 
 def _download_google(file: pl.Path, url: str) -> pl.Path:
@@ -180,6 +194,8 @@ def main():
 
     sourcelist = dataset_raw_dir / "sourcelist.txt"
 
+    checksums: dict[str, str] = {}
+
     with sourcelist.open("r", encoding="utf-8") as source_file:
         for line_number, line in enumerate(source_file, start=1):
             entry = line.strip()
@@ -212,13 +228,15 @@ def main():
             else:
                 print(f"{file}: already downloaded. Skipping download.")
             
-            _save_metadata(
+            meta = _save_metadata(
                 file,
                 entry,
                 dataset_raw_dir,
                 retrieved_at,
             )
-
+            checksums[filename] = meta['sha256']
+    
+    _save_checksum(dataset_raw_dir / "CHECKSUMS.sha256", checksums)
 
 
 if __name__ == "__main__":

@@ -73,6 +73,27 @@ def main():
     
     all_checks_passed = True
 
+    checksums_file = dataset_raw_dir / 'CHECKSUMS.sha256'
+    check_checksums_file = check_dir / 'CHECKSUMS.sha256'
+    
+    if not checksums_file.exists():
+        raise FileNotFoundError("CHECKSUMS.sha256 wasn't found. "
+                                "Run src/load.py before this script.")
+    
+    if not check_checksums_file.exists():
+        print(f"No {check_checksums_file} found. Copying as standard.")
+        print("Next time this will be checked against. To reset the check, remove that file.")
+        checksums_file.copy(check_checksums_file)
+    else:
+        checksums = checksums_file.read_text('utf-8')
+        check_checksums = check_checksums_file.read_text('utf-8')
+        
+        if checksums != check_checksums:
+            print("Checksums file mismatch!")
+            all_checks_passed = False
+        else:
+            print("Checksums file match.")
+
     for item in dataset_raw_dir.iterdir():
         if item.suffix not in [".json", ".csv"]:
             continue
