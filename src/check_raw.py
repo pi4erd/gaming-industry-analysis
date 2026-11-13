@@ -84,6 +84,7 @@ def main():
                 print(f"No {item.name} is found in {check_dir}. Copying as standard.")
                 print("Next time this will be checked against. To reset the check, remove that file.")
                 item.copy(check_against)
+                all_checks_passed = False
                 continue
 
             meta = json.loads(item.read_text("utf-8"))
