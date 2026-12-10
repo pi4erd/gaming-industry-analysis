@@ -15,6 +15,9 @@ import pandas as pd
 def map_estimated_owners(ea: str):
     # this thing parses based onn unique values in the dataset
     if ea == '0 - 0':
+        # estimate as NaN because Fronkon Games dataset classifies 0 - 0 as
+        # missing `extra` information. Refer to
+        # https://github.com/FronkonGames/Steam-Games-Scraper/blob/main/SteamGamesScraper.py#L422
         return np.nan
     if '..' in ea:
         return int(ea.split(' .. ')[0].replace(',', ''))

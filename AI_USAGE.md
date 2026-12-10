@@ -1,6 +1,7 @@
 # AI Usage
 
-This project uses AI as a support tool for routine technical tasks, not as an autonomous decision-maker.
+This project uses AI as a support tool for routine technical tasks, not as an
+autonomous decision-maker.
 
 ## Use table
 

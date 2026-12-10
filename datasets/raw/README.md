@@ -41,6 +41,9 @@ data and state a 100,000-call daily limit. SteamSpy's
 [method notes](https://steamspy.com/about) say owner counts are estimates and
 warn against trusting values below 30,000.
 
+Refer to [NOTICE](../../NOTICE) for more detailed information about licensing
+and terms.
+
 ## Privacy
 
 The selected files are game-level, not player-level. The first source may

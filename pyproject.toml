@@ -11,6 +11,7 @@ license = "AGPL-3.0-only"
 dependencies = [
     "gdown>=6.5.1",
     "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "pandas>=3.1.0",
     "pyarrow>=26.0.1",
