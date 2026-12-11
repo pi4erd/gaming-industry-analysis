@@ -90,7 +90,12 @@ def main():
     df1 = df_games_daily_processed.set_index('app_id')
     df2 = df_games_processed
 
-    # find out the conflicts
+    # find out the conflicts on the chosen columns
+    chosen_columns = [
+        'genres', 'genres_names', 'tags', 'categories',
+        'name', 'estimated_owners',
+    ]
+
     common_cols = df1.columns.intersection(df2.columns)
     common_idx = df1.index.intersection(df2.index)
 
@@ -98,7 +103,7 @@ def main():
     df2c = df2.loc[common_idx, common_cols]
 
     records = []
-    for col in common_cols:
+    for col in chosen_columns:
         m = df1c[col].notna() & df2c[col].notna() & (df1c[col].astype(str) != df2c[col].astype(str))
         records.append(pd.DataFrame({
             "app_id": common_idx[m],

@@ -53,28 +53,28 @@
     }
   },
   "conflicts": {
-    "total_conflicting_values": 1205036,
-    "columns_with_conflicts": 37,
+    "total_conflicting_values": 149066,
+    "columns_with_conflicts": 5,
     "top_columns": [
       {
-        "column": "screenshots",
-        "count": 140209
+        "column": "tags",
+        "count": 50643
       },
       {
-        "column": "supported_languages",
-        "count": 137848
+        "column": "genres",
+        "count": 48542
       },
       {
-        "column": "achievements",
-        "count": 122417
+        "column": "categories",
+        "count": 48330
       },
       {
-        "column": "packages",
-        "count": 117894
+        "column": "genres_names",
+        "count": 1278
       },
       {
-        "column": "recommendations",
-        "count": 100112
+        "column": "name",
+        "count": 273
       }
     ]
   }
