@@ -14,7 +14,8 @@
 | `genres` -> `genres_names`, `categories`, `tags` | Parsed lists of source labels. | |
 | `estimated_owners` | Numeric lower-bound estimate from an owner range. | |
 | Game mode | MMO, then co-op, then single-player; exclude unclear labels. | All RPGs. |
-| High reach | At least 30,000 estimated owners. | |
+| Usable owner estimate | At least 30,000 estimated owners. | |
+| High reach | Owner estimate that is higher or equal to 80th percentile out of used games | |
 | Missing estimates | Exclude them from reach-rate denominators. | |
 | Duplicate counts | Calculated in `src/merge.py`. | |
 | Refresh | Fixed snapshots; no scheduled refresh. | No need for too up-to-date info. |

@@ -41,7 +41,7 @@ Applying the project definitions in [`project_charter.txt`](project_charter.txt)
  available Steam genres, categories, or tags. Exclude and count records without
  a clear mode.
  - Use the lower end of each estimated-owner range. Treat estimates of at least
- 30,000 as high reach. Record and report excluded games.
+ 30,000 as usable estimate. Record and report excluded games.
  - A reach rate is the count of high-reach games divided by the count of games
  with usable owner estimates.
 
@@ -85,8 +85,9 @@ These are explicitly not the goals of this project:
  1. Load the documented source snapshots and profile them.
  2. Parse dates, owner ranges, and genre/category/tag fields into a compatible
  format and merge into a single dataset.
- 3. Calculate eligible counts, usable-estimate counts, high-reach counts, reach
- rates, and median lower-bound owner estimates by mode and release period.
- 4. Compare source rankings and period rankings, apply the decision rule, and
+ 3. Calculate eligible counts, usable-estimate, and median lower-bound owner
+ estimates by mode and release period.
+ 4. 
+ 5. Compare source rankings and period rankings, apply the decision rule, and
  report whether evidence is conclusive.
- 5. Compile and report final findings by January 17th, 2027.
+ 6. Compile and report final findings by January 17th, 2027.
