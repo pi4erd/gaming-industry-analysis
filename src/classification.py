@@ -121,6 +121,7 @@ def main():
     print(f"Single-player + Co-op games: {len(tables['sp_coop_both'])}")
     print(f"Single-player only games: {len(tables['sp_only'])}")
     print(f"Multi-player only games (excluded): {len(tables['multiplayer_only'])}")
+    print(f"Total excluded: {len(tables['total_excluded'])}")
 
     # save the only that are of interest
     tables['mmo_rpgs'].to_json(PROCESSED_DIR / "rpgs_mmo.json", date_format="iso")

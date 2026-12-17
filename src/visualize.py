@@ -84,10 +84,22 @@ def plot_distributions(tables: dict[str, pd.DataFrame]):
             .sort_index()
         )
         positions = range(len(counts))
+        median = tables[table_name]["estimated_owners"].median()
+        median_position = min(
+            positions,
+            key=lambda position: abs(counts.index[position] - median),
+        )
         bars = ax.bar(
             positions,
             counts,
             width=0.7,
+        )
+        ax.axvline(
+            median_position,
+            color="red",
+            linestyle="--",
+            linewidth=1.5,
+            label=f"Median: {median:,.0f}",
         )
 
         labels = [f"{int(value):,}" for value in counts.index]
@@ -105,6 +117,7 @@ def plot_distributions(tables: dict[str, pd.DataFrame]):
         ax.set_title(title)
         ax.set_xlabel("Estimated owners bucket")
         ax.set_ylabel("Count")
+        ax.legend()
 
     fig.tight_layout()
     return fig
