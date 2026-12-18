@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-12-18 (changes since commit 16c08d5)
+
+### Added
+- Raw-dataset validation against checked metadata and checksum baselines,
+including a negative control for independently identified source data.
+- An integration and merge workflow that reconciles the source datasets,
+reports unmatched keys, duplicates, and selected-column conflicts, and saves
+the integration summary for reproducibility checks.
+- Extracted classification and visualization scripts for usable RPG data,
+including MMO, single-player/co-op, single-player-only, and excluded groups,
+along with aggregate and owner-distribution plots.
+- Visualization of the final tables, showcasing the distribution and aggregates
+of owner counts across categories.
+
+### Updated
+- Raw sources and source documentation were standardized, with stable source
+names and Google Drive download support added to the loader. Kaggle is no longer
+used as a source.
+- The main pipeline now orchestrates loading, raw checks, merging, integration
+testing, classification, and visualization, with options to skip preparation
+or run only visualization.
+- Integration conflict checks now use explicitly chosen columns, and notebook
+workflows for merging and classification were reorganized and refreshed.
+- A decision charter and supporting project, data-contract, storage,
+exclusions, and risk documentation clarifications.
+
+### Fixed
+- Corrected `uv run` invocation/configuration behavior.
+- Raw source/checksum validation now reports mismatches and can fail as an
+expected structural or data-integrity check rather than copying over a
+baseline silently.
+
 ## Version 0.1.0
 
 This project has moved from a minimal repository skeleton to a more structured data-analysis workflow centered on a clear research question and reproducible data acquisition.
